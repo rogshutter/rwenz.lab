@@ -1,0 +1,17 @@
+# Fins de ligne normalisées en LF dans le dépôt
+* text=auto eol=lf
+
+# Fichiers binaires : pas de conversion ni de différence texte
+*.FCStd binary
+*.step  binary
+*.stp   binary
+*.stl   binary
+*.3mf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.fzz   binary
+
+# Fichiers Windows qui doivent garder CRLF
+*.bat text eol=crlf
