@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Rodrigue GASORE
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Compile chaque firmware du dépôt et lance ses tests sur ordinateur.
+# Un projet est détecté automatiquement par son fichier platformio.ini.
+
+name: Firmware
+
+on:
+  push:
+    paths:
+      - "projects/**/firmware/**"
+      - "shared/firmware/**"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "projects/**/firmware/**"
+      - "shared/firmware/**"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('projects/**/firmware/platformio.ini') }}
+
+      - name: Installer PlatformIO
+        run: pip install platformio
+
+      - name: Compiler et tester chaque firmware
+        run: |
+          set -e
+          for ini in projects/*/firmware/platformio.ini; do
+            dir=$(dirname "$ini")
+            echo "::group::$dir"
+            pio run -d "$dir" -e esp32dev
+            if grep -q '^\[env:native\]' "$ini"; then
+              pio test -d "$dir" -e native
+            fi
+            echo "::endgroup::"
+          done

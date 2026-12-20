@@ -1,0 +1,20 @@
+reference,quantity,role,status,selection_criteria,notes
+ESP32 (carte de développement),1,Commande et Wi-Fi,owned,,
+SG90 micro servo,2,Épaule (S1) et coude (S2),owned,,Étalonner chaque servo (essai E1)
+SG90 micro servo,1,Levée du stylo (S3),to_buy,Idéalement du même lot que les deux autres,
+LiPo 3S 1500 mAh 35C,1,Énergie,owned,,Charger uniquement au chargeur à équilibrage
+Résistance 100 kΩ,1,Pont diviseur R1 (surveillance batterie),owned,,Vérifier dans le stock
+Résistance 22 kΩ,1,Pont diviseur R2 (surveillance batterie),owned,,Vérifier dans le stock
+Abaisseur de tension réglable (type LM2596),1,Batterie vers 5 V,to_buy,Entrée ≥ 13 V; sortie réglable à 5 V; 3 A annoncés,Régler à 5.0 V au multimètre AVANT de brancher
+Interrupteur à bascule,1,Coupure batterie,to_buy,≥ 3 A sous 12 V,
+Porte-fusible,1,Protection batterie,to_buy,,
+Fusible 3 A,2,Protection batterie,to_buy,,Un de rechange
+Condensateur électrolytique 1000 µF,1,Réserve d'énergie près des servos,to_buy,≥ 16 V,Respecter la polarité
+Fils de connexion et plaque d'essai,1,Câblage,consumable,,
+Connecteur femelle assorti à la batterie,1,Raccord batterie,consumable,,Si absent du stock
+Vis M2 et M3 courtes,1,Assemblage,consumable,,
+Élastiques fins,1,Rappel du stylo,consumable,,
+Feutre à pointe fine,1,Outil d'écriture,consumable,,
+PLA,1,Pièces imprimées,owned,,
+Multimètre,1,Réglage abaisseur et essai E2,tool,,Indispensable
+Chargeur LiPo à équilibrage,1,Charge de la batterie,tool,,À vérifier
