@@ -15,3 +15,10 @@ Ces règles valent pour tout agent qui travaille dans ce dépôt (Claude Code, C
 ## Conventions du dépôt
 
 Les règles de nommage, de langue, de licences et de structure sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Méthode de travail
+
+- Avant de conclure sur la faisabilité, consulter les sources techniques pertinentes et indiquer leur portée. Signaler les contradictions.
+- Distinguer les hypothèses, les calculs, les simulations et les mesures sur le prototype. Associer chaque résultat important à une méthode reproductible et à un critère de réussite.
+- Quand une limite apparaît, chercher sa cause et tester une amélioration face à une référence, dans les mêmes conditions. Documenter aussi les échecs et les incertitudes.
+- Expliquer franchement ce que les preuves permettent de conclure, même si cela contredit l'idée de départ. Préciser quelle expérience pourrait changer la conclusion.
