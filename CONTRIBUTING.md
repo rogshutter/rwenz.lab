@@ -99,8 +99,10 @@ Un élément ne va dans `shared/` que lorsqu'un deuxième projet en a besoin.
 ## Branches, commits et versions
 
 - `main` contient toujours un état qui fonctionne.
-- Le travail en cours se fait sur une branche `project/topic`
-  (par exemple `drawing-arm/web-page`), fusionnée par demande de fusion.
+- Le travail en cours se fait sur une branche préfixée par sa nature (`feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`, `chore/`)
+  suivie de quelques mots en minuscules séparés par des tirets (par exemple
+  `feat/drawing-arm-web-page`), et fusionnée par demande de fusion. Voir aussi
+  [AGENTS.md](AGENTS.md).
 - Un commit = un changement compréhensible. Le message dit ce qui change et pourquoi,
   surtout pour les fichiers FreeCAD dont GitHub ne montre pas les différences
   (« allonge le bras supérieur de 80 à 90 mm pour agrandir la zone »).
