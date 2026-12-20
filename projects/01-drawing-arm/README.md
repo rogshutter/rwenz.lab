@@ -47,7 +47,12 @@ Le programme actuel teste les servos (jalon J2, essai E1). Ouvre le moniteur sé
 
 | Bibliothèque | Version | Licence |
 | --- | --- | --- |
-| [ESP32Servo](https://github.com/madhephaestus/ESP32Servo) | 6.x | LGPL-2.1-or-later |
+| [ESP32Servo](https://github.com/madhephaestus/ESP32Servo) | 6.0.0 | LGPL-2.1-or-later |
+
+Avec PlatformIO, la compilation utilise la plateforme `espressif32` 6.13.0, qui
+embarque le cœur Arduino-ESP32 2.0.17. Arduino IDE installe plutôt le cœur 3.x :
+ESP32Servo le prend en charge, mais cette combinaison n'a pas encore été essayée
+sur ce projet.
 
 Avec PlatformIO, depuis `firmware/` :
 
