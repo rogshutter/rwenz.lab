@@ -100,7 +100,7 @@ Un élément ne va dans `shared/` que lorsqu'un deuxième projet en a besoin.
 
 - `main` contient toujours un état qui fonctionne.
 - Le travail en cours se fait sur une branche préfixée par sa nature (`feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`, `chore/`)
-  suivie de quelques mots en minuscules séparés par des tirets (par exemple
+  suivie de quelques mots en anglais, en minuscules, séparés par des tirets (par exemple
   `feat/drawing-arm-web-page`), et fusionnée par demande de fusion. Voir aussi
   [AGENTS.md](AGENTS.md).
 - Un commit = un changement compréhensible. Le message dit ce qui change et pourquoi,

@@ -10,7 +10,7 @@ Ces règles valent pour tout agent qui travaille dans ce dépôt (Claude Code, C
 ## Branches
 
 - Le nom d'une branche décrit le travail, jamais l'outil : pas de préfixe `claude/`, `codex/` ni de nom généré au hasard.
-- Préfixes : `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`, `chore/`, suivis de quelques mots en minuscules séparés par des tirets (par exemple `fix/rejeu-echantillonnage`).
+- Préfixes : `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`, `chore/`, suivis de quelques mots en anglais, en minuscules, séparés par des tirets (par exemple `fix/sampling-replay`).
 
 ## Conventions du dépôt
 
