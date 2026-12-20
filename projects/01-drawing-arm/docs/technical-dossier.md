@@ -89,7 +89,7 @@ Réglages d’impression de départ : PLA, couches de 0,2 mm, 3 parois, 30 % de 
 
 ### Vérification du couple
 
-Le SG90 bloque vers 1,8 kgf·cm, soit environ 0,18 N·m [7]. Le bras se déplace à plat : la gravité charge les axes sans freiner la rotation, et la seule résistance vient du frottement du feutre. Avec une hypothèse de 0,3 N au coin le plus éloigné (137 mm), le couple à l’épaule vaut 0,04 N·m, environ 23 % du couple de blocage. La marge est suffisante ; l’hypothèse de frottement est à mesurer à l’essai E7.
+La fiche [7] donne un couple de blocage de 1,8 kgf·cm, soit environ 0,18 N·m. Le coin le plus éloigné est à √(50² + 122²) ≈ 131,8 mm. Pour un frottement supposé de 0,3 N perpendiculaire au rayon, le couple correspondant à l’épaule vaut 0,040 N·m, environ 22 % du couple de blocage. Ce calcul isole le frottement du feutre. Il reste à mesurer cette force en E7 et à vérifier le comportement en mouvement, notamment les effets des accélérations, des frottements aux articulations et des câbles. Le couple de blocage ne suffit pas à valider la marge en fonctionnement.
 
 ## Électronique
 
@@ -212,7 +212,7 @@ Réussite : écart d’au plus 0,2 V entre la page et le multimètre ; l’alert
 | E7 · Mouvement | Filmer un trait de 50 mm au ralenti ; mesurer le frottement du feutre au peson | Environ 3 s, pas d’oscillation ; frottement comparé aux 0,3 N supposés |
 | E8 · Autonomie réseau | Données mobiles coupées, se connecter au robot et dessiner ; se déconnecter puis revenir | Le dessin passe, la reconnexion fonctionne |
 
-E5 et E6 séparent deux erreurs différentes. La justesse (E5) dépend surtout des longueurs et de l’étalonnage, qu’on peut corriger. La répétabilité (E6) dépend du jeu des engrenages et de la zone morte, qu’on ne corrige pas en logiciel avec ce matériel. Si E6 échoue, l’objectif de E5 est hors de portée : ne pas chercher plus loin dans l’étalonnage.
+E5 et E6 séparent deux erreurs différentes. La justesse (E5) dépend surtout des longueurs et de l’étalonnage, qu’on peut corriger. L’essai E6 mélange deux effets possibles, un décalage systématique selon le sens d’approche et une dispersion entre passages dans le même sens. Une correction directionnelle pourrait réduire le premier. Si E6 échoue, séparer les résultats par sens d’approche, puis comparer les essais avec et sans correction avant de conclure sur E5. Voir la [simulation et le protocole de comparaison](../tools/).
 
 ## Nomenclature et achats
 
@@ -280,7 +280,7 @@ J6 est le vrai test du projet. Si la précision est mauvaise, on s’arrête là
 
 ### Limites assumées de la version 1
 
-L’estimation d’erreur va de 3,2 à 6,0 mm selon la position. L’objectif de 3 mm (F3) n’est donc pas garanti partout : il est visé au centre, et l’essai E5 au coin dira ce qu’il en est. Le robot ne mesure pas où se trouve réellement son stylo ; il obéit sans vérifier, ce qu’on appelle une commande en boucle ouverte. C’est un bon sujet de vidéo : montrer l’erreur au lieu de la cacher.
+Au coin le plus éloigné, la leçon 6 obtient deux majorants de premier ordre, 3,2 et 6,0 mm, selon la plage d’impulsions supposée pour 180° et avec une zone morte hypothétique de 10 µs. Ces valeurs ne constituent pas une plage d’erreur mesurée. L’objectif de 3 mm (F3) n’est donc pas garanti partout : il est visé au centre, et l’essai E5 au coin dira ce qu’il en est. Le robot ne mesure pas où se trouve réellement son stylo ; il obéit sans vérifier, ce qu’on appelle une commande en boucle ouverte. C’est un bon sujet de vidéo : montrer l’erreur au lieu de la cacher.
 
 La version 2 en cinq barres répond aux deux défauts principaux : les deux servos restent au socle, et la levée du stylo aussi, ce qui allège la partie mobile [1], [2].
 
