@@ -1,0 +1,58 @@
+# --- Secrets -------------------------------------------------------------
+secrets.h
+*.env
+
+# --- Vidéo et photo (jamais dans Git) ------------------------------------
+*.mp4
+*.mov
+*.MP4
+*.MOV
+*.avi
+*.mkv
+*.prproj
+*.drp
+*.kdenlive
+*.capcut
+*.veg
+*.wav
+*.raw
+*.dng
+
+# --- PlatformIO / compilation --------------------------------------------
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+build/
+*.bin
+*.elf
+*.map
+
+# --- Fichiers tranchés (dépendent de l'imprimante) ------------------------
+*.gcode
+*.bgcode
+*.gco
+
+# --- FreeCAD : sauvegardes automatiques -----------------------------------
+*.FCStd1
+*.FCStd2
+*.FCBak
+
+# --- KiCad : sauvegardes ---------------------------------------------------
+*-backups/
+*.kicad_prl
+fp-info-cache
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+
+# --- Système ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
