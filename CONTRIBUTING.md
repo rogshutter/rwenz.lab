@@ -39,7 +39,7 @@ est dans Git, la version dans les étiquettes.
 - Chaque fichier source commence par son en-tête de licence :
 
 ```cpp
-// SPDX-FileCopyrightText: 2026 Rwenz Lab
+// SPDX-FileCopyrightText: 2026 Rodrigue GASORE
 // SPDX-License-Identifier: GPL-3.0-or-later
 ```
 

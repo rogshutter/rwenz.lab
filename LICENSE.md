@@ -1,6 +1,6 @@
 # Licences
 
-Copyright © 2026 Rwenz Lab
+Copyright © 2026 Rodrigue GASORE (Rwenz Lab)
 
 Ce dépôt utilise une licence par type de contenu. Les trois sont des licences libres
 « à réciprocité » : tu peux utiliser, modifier et redistribuer, y compris
@@ -25,5 +25,5 @@ pour ce fichier.
 
 ## Attribution demandée
 
-Pour citer un projet : « D'après *[nom du projet]*, Rwenz Lab,
+Pour citer un projet : « D'après *[nom du projet]*, Rodrigue GASORE, Rwenz Lab,
 https://github.com/rogshutter/rwenz.lab ».

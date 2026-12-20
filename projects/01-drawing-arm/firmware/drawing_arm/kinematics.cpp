@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Rwenz Lab
+// SPDX-FileCopyrightText: 2026 Rodrigue GASORE
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "kinematics.h"
