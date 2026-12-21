@@ -6,15 +6,23 @@ LiPo 3S 1500 mAh 35C,1,Énergie,owned,,Charger uniquement au chargeur à équili
 Résistance 100 kΩ,1,Pont diviseur R1 (surveillance batterie),owned,,Vérifier dans le stock
 Résistance 22 kΩ,1,Pont diviseur R2 (surveillance batterie),owned,,Vérifier dans le stock
 Abaisseur de tension réglable (type LM2596),1,Batterie vers 5 V,to_buy,Entrée ≥ 13 V; sortie réglable à 5 V; 3 A annoncés,Régler à 5.0 V au multimètre AVANT de brancher
-Interrupteur à bascule,1,Coupure batterie,to_buy,≥ 3 A sous 12 V,
+Interrupteur à bascule,1,Coupure batterie,to_buy,≥ 3 A en courant continu à 12.6 V ou plus,
 Porte-fusible,1,Protection batterie,to_buy,,
 Fusible 3 A,2,Protection batterie,to_buy,,Un de rechange
 Condensateur électrolytique 1000 µF,1,Réserve d'énergie près des servos,to_buy,≥ 16 V,Respecter la polarité
 Fils de connexion et plaque d'essai,1,Câblage,consumable,,
 Connecteur femelle assorti à la batterie,1,Raccord batterie,consumable,,Si absent du stock
-Vis M2 et M3 courtes,1,Assemblage,consumable,,
-Élastiques fins,1,Rappel du stylo,consumable,,
-Feutre à pointe fine,1,Outil d'écriture,consumable,,
+Vis et écrous M2,6,Oreilles des trois servos,consumable,Longueur selon épaisseur et écrou,
+Petites vis pour palonniers,2,Segments,consumable,Adapter au palonnier,Conserver aussi les vis centrales d’origine
+Vis moletée M3 × 20,1,Serrage du stylo,consumable,Molette Ø 10 mm,Filetage sur toute la longueur
+Écrou hexagonal M3,1,Collier,consumable,Sur plats 5.5 mm,Logement dans une oreille
+Protection indépendante LiPo 3S,1,Protection des cellules,to_buy,Adapter au pack et au courant,Vérifier les seuils par cellule
+Supports isolants et attaches souples,1,Faisceaux et modules,consumable,Préserver les boucles aux pivots,
+Adhésif mince amovible,1,Habillages,consumable,Facultatif,
+Serre-joints ou vis M3,1,Fixation du socle,consumable,Selon support,Semelle de 5 mm
+PC,1,Collier et douille,consumable,Profil Hyper PC à confirmer,Contrôler le serrage et le retour par gravité
+eSUN ePLA-LW,1,Segments et coque,consumable,Expansible,Contrôler les cotes avant montage
+Feutre à pointe fine,1,Outil d'écriture,consumable,Corps cylindrique,Mesurer le diamètre avant impression
 PLA,1,Pièces imprimées,owned,,
 Multimètre,1,Réglage abaisseur et essai E2,tool,,Indispensable
 Chargeur LiPo à équilibrage,1,Charge de la batterie,tool,,À vérifier
