@@ -33,7 +33,8 @@ Voir [hardware/bom.csv](hardware/bom.csv). Résumé :
 | --- | --- | --- |
 | … | … | … |
 
-Avec PlatformIO : `pio run -t upload`, puis `pio run -t uploadfs` pour la page web.
+Avec PlatformIO : `pio run -t upload`, puis `pio run -t uploadfs` si le projet a un
+dossier `firmware/data/`.
 Avec Arduino IDE : ouvrir `firmware/project_name/project_name.ino` et installer les
 bibliothèques ci-dessus aux versions indiquées.
 
