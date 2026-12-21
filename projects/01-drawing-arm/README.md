@@ -12,12 +12,22 @@ c'est-à-dire calculer les angles qui amènent la main à un point.
 | **Niveau** | Débutant à intermédiaire |
 | **Notions** | servomoteur, impulsion PWM, cinématique directe et inverse, Wi-Fi, alimentation et sécurité LiPo |
 | **Zone de dessin** | 100 × 65 mm |
-| **FreeCAD** | version à indiquer au premier fichier de CAO |
+| **FreeCAD** | 1.1.4 · [Modèle et montage](hardware/cad/) |
+
+[Manuel illustré de fabrication et de montage](docs/drawing-arm-manual.pdf) · [Réglages et essais du pilote](firmware/README.md)
+
+![Rendu du bras déployé](docs/images/assembly.png)
+
+[Pièces STL et STEP](hardware/stl/) · [OrcaSlicer](hardware/printing.md) · [Revue mécanique](hardware/mechanical-review.md) · [Gabarit A4](hardware/calibration-sheet.pdf) · [Schéma KiCad et PDF](hardware/electronics/)
+
+[Montage du collier réglable](hardware/cad/README.md#changer-de-stylo) · [Vue éclatée](docs/images/exploded-clamp.png)
+
+**Avant impression des bras** · [Fiche SG90 à taille réelle](hardware/gauges/sg90-check.pdf) · [Témoins S1 et S2](hardware/gauges/) · [Écarts simulés](docs/test-logs/pivot-clearances.csv)
 
 ## Ce qu'il te faut
 
-ESP32, 3 servos SG90, batterie LiPo 3S, abaisseur 5 V, interrupteur, fusible 3 A,
-condensateur 1000 µF, deux résistances (100 kΩ et 22 kΩ), PLA, multimètre.
+ESP32, 3 servos SG90, batterie LiPo 3S et sa protection par cellule, abaisseur 5 V, interrupteur, fusible 3 A,
+condensateur 1000 µF, deux résistances (100 kΩ et 22 kΩ), PLA, PC, ePLA-LW, vis moletée et écrou M3, multimètre.
 Liste complète : [hardware/bom.csv](hardware/bom.csv).
 
 ## Avancement
@@ -26,23 +36,23 @@ Liste complète : [hardware/bom.csv](hardware/bom.csv).
 | --- | --- | --- |
 | J1 | Alimentation réglée à 5,0 V | à faire |
 | J2 | Un servo bouge | firmware prêt, à essayer |
-| J3 | Batterie surveillée | à faire |
-| J4 | Pièces imprimées | à faire |
+| J3 | Batterie surveillée | code prêt, essai E2 à faire |
+| J4 | Pièces imprimées | CAO et STL prêts, impression à valider |
 | J5 | Bras monté et étalonné | à faire |
 | J6 | Premier carré tracé | à faire |
-| J7 | Dessin depuis le téléphone | à faire |
+| J7 | Dessin depuis le téléphone | interface intégrée, essai E8 à faire |
 | J8 | Démo « Rwenz Lab » | à faire |
 
 ## Précautions
 
 - **Règle l'abaisseur à 5,0 V au multimètre avant d'y brancher quoi que ce soit.**
   Mal réglé, il envoie 12 V et détruit l'ESP32 et les servos.
-- Coupe la batterie pendant la programmation par USB.
+- Débranche la batterie et isole le rail 5 V externe de la carte avant de brancher l’USB.
 - Charge la LiPo uniquement avec un chargeur à équilibrage, sous surveillance.
 
 ## Firmware
 
-Le programme actuel teste les servos (jalon J2, essai E1). Ouvre le moniteur série
+Le pilote intègre la surveillance 3S, le tracé XY et une interface locale facultative. Le tracé est verrouillé avant étalonnage. Ouvre le moniteur série
 à 115200 bauds et tape `help`.
 
 | Bibliothèque | Version | Licence |
@@ -74,6 +84,9 @@ dans [firmware/drawing_arm/config.h](firmware/drawing_arm/config.h).
   électronique, logiciel, essais, nomenclature, risques.
 - [Leçons](docs/lessons/) : les neuf notions du projet, pour l'enseignant.
 - [Journal d'essais](docs/test-logs/)
+- [Outils](tools/) : simulation 3D sous MATLAB, conversion d'une image en traits,
+  envoi d'un dessin au bras, comparateur de trajectoires, dépouillement des essais
+  E5 et E6.
 
 ## Vidéos
 
