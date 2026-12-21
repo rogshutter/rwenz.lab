@@ -51,3 +51,23 @@ constexpr float DIVIDER_R1_OHM = 100000.0f;
 constexpr float DIVIDER_R2_OHM = 22000.0f;
 constexpr float BATTERY_WARNING_V = 10.5f;  // 3,5 V par cellule
 constexpr float BATTERY_CUTOFF_V = 9.9f;    // 3,3 V par cellule
+
+// Mise en service : lever les verrous après les essais E1, E2 et E4.
+// Sur alimentation de laboratoire 5 V seule, désactiver la mesure explicitement.
+// Ne jamais exploiter une LiPo sans protection indépendante.
+constexpr bool MONITOR_3S = true;
+constexpr bool MECHANICS_VERIFIED = false;
+constexpr float ADC_GAIN = 1.0f;
+constexpr int PEN_DOWN_US = 1500;
+constexpr int PEN_UP_US = 1665;  // sens et course à vérifier sans stylo
+constexpr float DRAW_SPEED_MM_S = 16.0f;
+constexpr float ACCEL_MM_S2 = 64.0f;
+constexpr float SAFE_MIN_US = 500;
+constexpr float SAFE_MAX_US = 2500;
+
+// Impulsions mesurées à 90° et demi-jeu par axe. Zéro au centre
+// sélectionne la moyenne des bornes. Ne pas inventer la compensation.
+constexpr int SHOULDER_MID_US = 0;
+constexpr int ELBOW_MID_US = 0;
+constexpr float SHOULDER_TRIM_US = 0;
+constexpr float ELBOW_TRIM_US = 0;

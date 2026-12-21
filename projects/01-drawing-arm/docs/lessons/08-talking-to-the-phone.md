@@ -2,7 +2,7 @@
 
 **Pour tous.** Le robot crée son propre réseau Wi-Fi. Le téléphone s’y connecte, ouvre une page, et chaque trait du doigt part vers le robot.
 
-**Pour aller plus loin.** La page envoie des points normalisés u et v entre 0 et 1. Le robot les place dans sa zone :
+**Pour aller plus loin.** La page convertit les positions normalisées u et v entre 0 et 1 en millimètres avant envoi. La touche Tracer transmet les points au bras selon la formule :
 
 ```math
 x = -50 + 100\,u \qquad y = 122 - 65\,v
