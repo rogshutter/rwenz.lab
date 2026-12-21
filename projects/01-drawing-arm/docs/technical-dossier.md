@@ -15,7 +15,7 @@ Le bras qui dessine est un bras plan à deux articulations, piloté par une ESP3
 | Commande | ESP32 en point d’accès Wi-Fi, page web de dessin sur le téléphone |
 | Alimentation | Batterie 3S existante, abaissée à 5 V |
 | Précision attendue | Quelques millimètres au pire, limitée par la zone morte des servos |
-| Achats | Un servo SG90, un abaisseur 5 V, un condensateur, un interrupteur, un fusible, fils et plaque d’essai |
+| Achats | Un servo SG90, un abaisseur 5 V, un condensateur, un interrupteur, un fusible, une protection LiPo par cellule, fils et plaque d’essai |
 
 Décision structurante : on commence par le bras série, plus simple à expliquer et plus proche des bras industriels. Le mécanisme à cinq barres, plus précis, devient la version 2 et un épisode de comparaison.
 
@@ -32,7 +32,7 @@ La version 1 doit dessiner une forme envoyée depuis le téléphone, lisiblement
 | F5 | Tracer sans vibrer | Trait de 50 mm | Environ 3 s, sans oscillation visible | E7 |
 | F6 | Protéger la batterie | Seuils de tension | Alerte à 10,5 V, arrêt à 9,9 V | E2 |
 | F7 | Fonctionner sans internet | Connexion du téléphone | Point d’accès Wi-Fi propre au robot | E8 |
-| F8 | Être refait par un débutant | Pièces et achats | Pièces imprimables, moins de 6 articles à acheter | Revue |
+| F8 | Être refait par un débutant | Pièces et achats | Pièces imprimables, 6 articles à acheter au plus | Revue |
 | F9 | Rester sûr pour un jeune spectateur | Tensions accessibles | 5 V côté servos, batterie derrière interrupteur et fusible | Revue |
 
 ## Choix d’architecture
@@ -51,7 +51,7 @@ Le bras série l’emporte pour la version 1 : il est plus simple à calculer, �
 | Lien avec les robots réels | Bras industriels de type SCARA | Mécanismes parallèles |
 | Valeur pédagogique | Meilleure pour introduire la cinématique d’un bras | Bonne pour un épisode de comparaison |
 
-**Levée du stylo.** En version 1, le troisième servo est fixé au bout du segment 2 et pousse le stylo dans un guide. C’est le montage le plus simple, mais il ajoute 9 g au bout du bras : on compense par des mouvements lents. En version 2, on déplacera la levée vers la base, comme sur le Plotclock [1].
+**Levée du stylo.** En version 1, le troisième servo est fixé au bout du segment 2 et soulève le collier qui maintient le stylo. C’est le montage le plus simple, mais il ajoute 9 g au bout du bras : on compense par des mouvements lents. En version 2, on déplacera la levée vers la base, comme sur le Plotclock [1].
 
 
 ## Le cours
@@ -60,9 +60,11 @@ Les neuf notions du cours sont dans [lessons/](lessons/), une leçon par fichier
 
 ## Plans mécaniques
 
-Le bras tient en cinq pièces imprimées autour de trois servos SG90. L’origine des cotes est l’axe de l’épaule ; le segment 1 mesure 80 mm d’axe à axe, le segment 2 mesure 60 mm de l’axe du coude à la pointe du stylo.
+Le bras réunit un socle circulaire, deux segments galbés, un collier mobile à vis et trois servos SG90. L’origine des cotes est l’axe de l’épaule ; le segment 1 mesure 80 mm d’axe à axe, le segment 2 mesure 60 mm de l’axe du coude à la pointe du stylo.
 
-> Schéma à ajouter dans `images/` : Deux angles suffisent pour placer le stylo partout dans la zone (Bras vu de dessus · cotes et zone de dessin).
+![Vue du bras assemblé](images/assembly.png)
+
+[Paramètres et montage](../hardware/cad/) · [STL et STEP](../hardware/stl/) · [Gabarit à l’échelle](../hardware/calibration-sheet.pdf)
 
 Le stylo au centre de la zone correspond à θ₁ = 49,2° et θ₂ = 101,4°, l’exemple calculé dans le cours.
 
@@ -79,23 +81,27 @@ Le stylo au centre de la zone correspond à θ₁ = 49,2° et θ₂ = 101,4°, l
 
 ### Pièces à imprimer
 
-1. **Socle** (`base.stl`). Logement du servo d’épaule, axe vertical, et repères gravés tous les 15° pour l’étalonnage. Il se fixe à la table par serre-joint ou par du lest.
-2. **Segment 1** (`upper-arm.stl`). Côté épaule, il s’emboite sur le palonnier du servo 1. Côté coude, il porte le logement du servo 2.
-3. **Segment 2** (`forearm.stl`). Côté coude, il s’emboite sur le palonnier du servo 2. Côté stylo, il porte le guide du stylo et le logement du servo 3.
-4. **Guide de stylo** (`pen-guide.stl`). Un tube où le feutre coulisse verticalement. Un élastique le ramène vers le papier ; le levier du servo 3 le soulève.
-5. **Gabarit d’étalonnage** (`calibration-sheet.pdf`). Une feuille imprimée (pas une pièce 3D) avec la zone de 100 × 65 mm, une grille tous les 10 mm et la position de l’épaule.
+1. **Socle circulaire** de 80 mm avec graduations tous les 15°, passage arrière et quatre points de fixation.
+2. **Bras** à sections elliptiques, avec le logement de S2 dans le coude surélevé.
+3. **Avant-bras** avec support de S3 et guidage intégré à méplat antirotation.
+4. **Collier coulissant** à vis moletée M3 × 20 et écrou hexagonal. Choisir la douille fendue de 8, 10 ou 12 mm ou serrer directement un corps de 14 mm. Les diamètres sont nominaux. La vis rapproche les deux oreilles et la douille centre le stylo. S3 soulève l’ensemble, qui redescend par gravité.
+5. **Habillages amovibles** comprenant deux caches bombés, deux couronnes et la coque de S3.
 
-Réglages d’impression de départ : PLA, couches de 0,2 mm, 3 parois, 30 % de remplissage. Ce sont des valeurs courantes, à ajuster à tes imprimantes ; les réglages retenus sont notés dans [../hardware/printing.md](../hardware/printing.md).
+![Détail du collier et du levier](images/clamp.png)
+
+[Notice, cotes et vue éclatée](../hardware/cad/README.md) · [Gabarit A4 à l’échelle](../hardware/calibration-sheet.pdf)
+
+Les [réglages OrcaSlicer](../hardware/printing.md) prévoient de l’ePLA-LW pour les segments, du PC pour le collier et les douilles, et du PLA dense pour le socle. Vérifier les [points de contrôle mécanique](../hardware/mechanical-review.md) avant montage.
 
 ### Vérification du couple
 
-Le SG90 bloque vers 1,8 kgf·cm, soit environ 0,18 N·m [7]. Le bras se déplace à plat : la gravité charge les axes sans freiner la rotation, et la seule résistance vient du frottement du feutre. Avec une hypothèse de 0,3 N au coin le plus éloigné (137 mm), le couple à l’épaule vaut 0,04 N·m, environ 23 % du couple de blocage. La marge est suffisante ; l’hypothèse de frottement est à mesurer à l’essai E7.
+Le SG90 bloque vers 1,8 kgf·cm, soit environ 0,18 N·m [7]. La gravité charge les axes verticaux en flexion. Le frottement du feutre, les frottements internes et les accélérations sollicitent les servos en rotation. Avec une hypothèse de 0,3 N au coin le plus éloigné (132 mm), le couple à l’épaule vaut 0,04 N·m, environ 23 % du couple de blocage. Le couple disponible en mouvement, la flexion sous le poids du coude et le frottement restent à mesurer à l’essai E7.
 
 ## Électronique
 
-La batterie 3S passe par un interrupteur et un fusible, puis par un abaisseur réglé à 5,0 V qui alimente l’ESP32 et les trois servos. L’ESP32 commande les servos par trois sorties PWM et surveille la batterie par un pont diviseur.
+La batterie 3S passe par un fusible puis un interrupteur, puis par un abaisseur réglé à 5,0 V qui alimente l’ESP32 et les trois servos. L’ESP32 commande les servos par trois sorties PWM et surveille la batterie par un pont diviseur.
 
-> Schéma à ajouter dans `images/` : Une seule tension de 5 V alimente l’ESP32 et les trois servos (Alimentation et signaux · un rail 5 V, trois sorties PWM).
+[Schéma de câblage (PDF)](../hardware/electronics/drawing-arm.pdf) · [Projet KiCad et mise en service](../hardware/electronics/)
 
 L’abaisseur est la pièce critique : règle sa sortie à 5,0 V au multimètre avant d’y brancher quoi que ce soit.
 
@@ -103,8 +109,8 @@ L’abaisseur est la pièce critique : règle sa sortie à 5,0 V au multimètre 
 
 | De | À | Remarque |
 | --- | --- | --- |
-| Batterie + | Interrupteur, puis fusible 3 A | Prise d’équilibrage laissée libre, réservée au chargeur |
-| Fusible | Entrée + de l’abaisseur |  |
+| Batterie + | Fusible 3 A près du connecteur, puis interrupteur | Prise d’équilibrage réservée au chargeur et à la protection par cellule |
+| Sortie de l’interrupteur | Entrée + de l’abaisseur |  |
 | Batterie − | Entrée − de l’abaisseur | Devient la masse commune |
 | Sortie 5 V de l’abaisseur | Fil rouge des 3 servos, broche VIN de l’ESP32 | Condensateur de 1000 µF entre 5 V et masse, près des servos |
 | Masse | Fil marron des 3 servos, GND de l’ESP32 | Toutes les masses reliées |
@@ -119,37 +125,37 @@ GPIO 34 appartient au premier convertisseur analogique de l’ESP32 (broches 32 
 
 ### Règles de câblage
 
-1. Interrupteur coupé pendant tout câblage.
-2. Pendant la programmation par USB, coupe la batterie : selon les cartes, le 5 V de l’USB et celui de VIN peuvent se rencontrer.
-3. Seuils logiciels : alerte à 10,5 V, arrêt des servos à 9,9 V, jamais sous 3,0 V par cellule [9].
+1. Batterie débranchée pendant tout câblage.
+2. Pendant la programmation par USB, débranche la batterie et isole le 5 V externe de la carte.
+3. Alerte sous 10,5 V. Trois mesures consécutives hors de la plage de 9,9 à 12,9 V verrouillent les signaux des servos. Le 5 V reste alimenté. Prévoir une protection indépendante et contrôler les cellules.
 4. Charge de la LiPo uniquement au chargeur à équilibrage, sous surveillance.
 
 ## Logiciel
 
-Le programme de l’ESP32 se découpe en six modules, écrits en C++ dans l’environnement Arduino. Le code est dans [../firmware/](../firmware/). Pour l’instant, seuls `config` et `kinematics` existent, avec un programme de test des servos (jalon J2). Le téléphone envoie des traits ; le robot les vérifie, les découpe en petits pas et les dessine.
+Le [pilote ESP32](../firmware/README.md) est écrit en C++ avec Arduino. Les fonctions suivantes sont intégrées, avec validation physique en attente.
 
 ### Modules
 
 | Module | Rôle | Entrée | Sortie |
 | --- | --- | --- | --- |
 | `config` | Longueurs, broches, étalonnage, seuils | Valeurs mesurées aux essais | Constantes |
-| `servo_joint` | Convertit un angle en impulsion, bloque les butées | Angle en degrés | Impulsion en µs |
+| `motion.h` / Axis | Convertit un angle en impulsion, contrôle les bornes configurées | Angle en degrés | Impulsion en µs |
 | `kinematics` | Calcule les angles, refuse les points hors zone | Point (x ; y) en mm | θ₁, θ₂ ou refus |
-| `motion` | Découpe les traits, règle la vitesse, lève et pose le stylo | Liste de points | Suite d’angles |
-| `network` | Point d’accès Wi-Fi, page web, réception des traits | Messages du téléphone | Traits en file d’attente |
-| `power` | Lit GPIO 34, alerte, arrête les servos | Tension du pont diviseur | Alerte ou arrêt |
+| `motion` | Échantillonne les traits et règle la vitesse | Liste de points | Suite d’angles |
+| `controller.h` et `page.h` | Point d’accès Wi-Fi, page web, réception des traits | Messages du téléphone | Un seul trait validé |
+| `motion.h` / Battery | Lit GPIO 34, alerte, arrête les servos | Tension du pont diviseur | Alerte ou arrêt |
 
-Pour piloter les servos, la bibliothèque ESP32Servo convient : un projet de Plotclock sur ESP32 l’utilise déjà [10]. Les messages du téléphone passent par une bibliothèque WebSocket.
+Pour piloter les servos, la bibliothèque ESP32Servo convient : un projet de Plotclock sur ESP32 l’utilise déjà [10]. Le serveur HTTP local reçoit un trait à la fois. Voir le [pilote](../firmware/README.md) et le [manuel illustré](drawing-arm-manual.pdf).
 
 ### Déroulement
 
-1. Au démarrage, le robot lève le stylo et rejoint lentement la position de repos (centre de la zone).
-2. Il crée son réseau Wi-Fi, protégé par mot de passe, et attend le téléphone.
-3. Chaque trait reçu entre dans une file d’attente.
-4. Pour chaque trait : stylo levé, déplacement vers le premier point, stylo posé, parcours des points, stylo levé.
-5. Entre deux points, le module `motion` insère des pas de 0,5 mm au plus, un toutes les 30 ms : environ 17 mm/s, soit un trait de 50 mm en 3 s.
-6. Après chaque mouvement du stylo, il attend 150 ms. La fiche annonce 0,1 s pour 60° [7] ; 150 ms couvrent une levée de 30° avec de la marge.
-7. La tension de la batterie est lue chaque seconde : alerte sur la page à 10,5 V, arrêt des servos à 9,9 V.
+1. Les axes restent libres à la mise sous tension. La configuration de livraison verrouille les tracés et attend le pont de surveillance 3S.
+2. Après étalonnage et activation dans config.h, envoyer `home` pour initialiser successivement la levée, l’épaule et le coude. Le premier mouvement est direct et nécessite un prépositionnement.
+3. Le pilote vérifie l’intégralité du trajet avant d’accepter le trait. Un seul trait à la fois.
+4. S3 lève le stylo. Le bras rejoint le premier point, pose le stylo, suit la ligne puis relève la pointe. Attente de 150 ms après chaque transition de S3.
+5. Pas de 0,5 mm au plus toutes les 30 ms au minimum. La vitesse de consigne est limitée à 16 mm/s et l’accélération à 64 mm/s² sur chaque segment. Les positions intermédiaires sont reconverties en angles.
+6. Le pilote moyenne huit lectures de tension environ toutes les 50 ms. La surveillance du pack ne détecte pas le déséquilibre des cellules.
+7. Consulter les [résultats simulés](test-logs/path-comparison.csv) et le [protocole de mesure](../firmware/README.md#comparer-et-mesurer) avant de conclure sur la précision.
 
 ### Cœur du calcul
 
@@ -172,8 +178,8 @@ L’angle envoyé au servo vaut l’angle calculé plus un décalage de montage 
 ### Page du téléphone
 
 - Une zone de dessin aux proportions de 100 × 65, où le doigt trace.
-- Chaque trait part quand le doigt se lève, sous forme de points u et v compris entre 0 et 1.
-- Boutons : Effacer, Lever le stylo, Démo (le robot écrit « Rwenz Lab »).
+- Un appui sur Tracer transmet de 2 à 160 points XY en millimètres après simplification.
+- Commandes disponibles sur la page : Initialiser, Effacer, Tracer, Carré 40 mm et Arrêt.
 - Un indicateur de batterie en haut de la page.
 - Aucune connexion internet : la page est stockée dans l’ESP32.
 
@@ -187,7 +193,7 @@ But : trouver, pour chaque servo, les impulsions t₀ et t₁₈₀ et le décal
 
 1. Bras démonté, palonnier seul sur le servo, socle posé sur le gabarit imprimé.
 2. Envoyer 1 500 µs, noter l’angle réel lu sur les repères de 15°.
-3. Descendre par pas de 20 µs jusqu’au repère 0°, puis monter jusqu’au repère 180°, sans forcer la butée : si le servo grogne, revenir de 20 µs.
+3. Approcher les positions par petits incréments en partant du milieu. Arrêter avant toute butée. Si la course est insuffisante, revoir le montage.
 4. Noter t₀ et t₁₈₀ dans `config.h`. Refaire pour les trois servos, car deux SG90 du même sac peuvent différer [6].
 5. Monter le bras, placer le stylo au centre de la zone (0 ; 90) et lire l’écart entre l’angle commandé et l’angle attendu (θ₁ = 49,2°, θ₂ = 101,4°) : c’est le décalage de montage.
 
@@ -195,11 +201,11 @@ Réussite : les 13 repères de 15° sont atteints à ±2° près.
 
 ### E2 · Surveillance de la batterie
 
-1. Mesurer la tension de la batterie au multimètre et la comparer à la valeur affichée par la page.
+1. Mesurer la tension de la batterie au multimètre et la comparer à la valeur renvoyée par `status`.
 2. Répéter à trois niveaux de charge.
-3. Pour tester l’arrêt sans vider la batterie, relever les seuils dans le code (par exemple 12,0 V) le temps de l’essai, puis les remettre.
+3. Vérifier alerte et verrouillage sur une alimentation de laboratoire réglable, avec les moteurs débranchés. Utiliser la commande `status`.
 
-Réussite : écart d’au plus 0,2 V entre la page et le multimètre ; l’alerte et l’arrêt se déclenchent au bon seuil.
+Réussite : écart d’au plus 0,2 V entre `status` et le multimètre ; l’alerte et l’arrêt se déclenchent au bon seuil.
 
 ### E3 à E8
 
@@ -212,7 +218,7 @@ Réussite : écart d’au plus 0,2 V entre la page et le multimètre ; l’alert
 | E7 · Mouvement | Filmer un trait de 50 mm au ralenti ; mesurer le frottement du feutre au peson | Environ 3 s, pas d’oscillation ; frottement comparé aux 0,3 N supposés |
 | E8 · Autonomie réseau | Données mobiles coupées, se connecter au robot et dessiner ; se déconnecter puis revenir | Le dessin passe, la reconnexion fonctionne |
 
-E5 et E6 séparent deux erreurs différentes. La justesse (E5) dépend surtout des longueurs et de l’étalonnage, qu’on peut corriger. La répétabilité (E6) dépend du jeu des engrenages et de la zone morte, qu’on ne corrige pas en logiciel avec ce matériel. Si E6 échoue, l’objectif de E5 est hors de portée : ne pas chercher plus loin dans l’étalonnage.
+E5 et E6 séparent deux erreurs différentes. La justesse (E5) dépend surtout des longueurs et de l’étalonnage, qu’on peut corriger. La répétabilité (E6) dépend du jeu des engrenages et de la zone morte, dont on peut compenser une partie seulement si le biais est reproductible. Si E6 échoue, l’objectif de E5 est hors de portée : ne pas chercher plus loin dans l’étalonnage.
 
 ## Nomenclature et achats
 
@@ -232,17 +238,18 @@ E5 et E6 séparent deux erreurs différentes. La justesse (E5) dépend surtout d
 | --- | --- | --- |
 | Servo SG90 | 1 | Levée du stylo ; idéalement du même lot que les deux autres |
 | Abaisseur de tension réglable (type LM2596) | 1 | Entrée acceptant au moins 13 V, sortie réglable à 5 V, 3 A annoncés |
-| Interrupteur à bascule | 1 | Au moins 3 A sous 12 V |
+| Interrupteur à bascule | 1 | Au moins 3 A en courant continu à 12,6 V ou plus |
 | Porte-fusible et fusibles de 3 A | 1 + 2 | Fusible de rechange |
 | Condensateur électrolytique 1 000 µF | 1 | Au moins 16 V |
+| Protection LiPo 3S par cellule | 1 | Seuils par cellule, adaptée au pack et au courant, indépendante de l’ESP32 |
 
-Cinq articles, ce qui respecte F8. Les prix sont à relever sur place ; je n’en donne pas, faute de source fiable pour la RDC.
+Six articles, ce qui respecte F8. Les prix sont à relever sur place ; je n’en donne pas, faute de source fiable pour la RDC.
 
 ### Consommables et outils
 
 - Fils de connexion et une plaque d’essai, ou une plaque à souder.
 - Un connecteur femelle assorti à la prise de ta batterie, si tu n’en as pas.
-- Vis M2 et M3 courtes, élastiques fins, feutres à pointe fine.
+- Six vis et écrous M2, vis de palonniers, vis moletée M3 × 20 et écrou M3, feutre à pointe fine.
 - Multimètre (indispensable pour régler l’abaisseur et faire E2).
 - Chargeur LiPo à équilibrage : à vérifier si tu en as un. Sans lui, ne charge pas la batterie.
 
@@ -253,15 +260,15 @@ L’ordre suit le risque : on vérifie d’abord ce qui peut tout bloquer (l’a
 | Jalon | Travail | Preuve que c’est fait | Essais |
 | --- | --- | --- | --- |
 | J1 · Alimentation | Régler l’abaisseur à 5,0 V à vide, câbler interrupteur, fusible, condensateur | 5,0 V lus au multimètre, rien ne chauffe |  |
-| J2 · Un servo bouge | ESP32 + un SG90, programme de balayage | Le servo suit des angles tapés au clavier | E1 sur un servo |
+| J2 · Un servo bouge | ESP32 + un SG90, commande manuelle | Le servo suit des angles tapés au clavier | E1 sur un servo |
 | J3 · Batterie surveillée | Pont diviseur, lecture sur GPIO 34 | Tension affichée juste | E2 |
 | J4 · Pièces | Imprimer socle, segments, guide de stylo | Pièces ajustées sans forcer sur les palonniers |  |
 | J5 · Bras monté | Montage, palonniers à 90° dans les positions prévues | Bras qui bouge sur toute la zone | E1 complet, E3 |
 | J6 · Premier trait | Cinématique inverse, carré codé en dur | Un carré sur papier | E4, E5, E6, E7 |
-| J7 · Dessin au doigt | Point d’accès, page web, file de traits | Un dessin fait sur le téléphone | E8 |
+| J7 · Dessin au doigt | Point d’accès, page web, un trait à la fois | Un dessin fait sur le téléphone | E8 |
 | J8 · Démo | Bouton « Rwenz Lab » | Le nom écrit trois fois de suite, lisible | Tous |
 
-J6 est le vrai test du projet. Si la précision est mauvaise, on s’arrête là pour comprendre (E5 contre E6) avant de construire la page web.
+J6 est le vrai test du projet. Si la précision est mauvaise, on s’arrête là pour comprendre (E5 contre E6) avant d’utiliser la page web.
 
 ## Risques et limites
 
@@ -271,7 +278,7 @@ J6 est le vrai test du projet. Si la précision est mauvaise, on s’arrête là
 | --- | --- | --- |
 | Abaisseur réglé trop haut ou débranché du mauvais côté | ESP32 et servos détruits par 12 V | Régler à vide au multimètre, marquer entrée et sortie, J1 avant tout |
 | Inversion de polarité de la batterie | Composants détruits, échauffement | Connecteur à détrompeur, fusible |
-| LiPo trop déchargée, percée ou mal chargée | Gonflement, incendie | Seuils logiciels, chargeur à équilibrage, charge surveillée sur surface non inflammable [9] |
+| LiPo trop déchargée, percée ou mal chargée | Gonflement, incendie | Protection indépendante par cellule, seuils logiciels, chargeur à équilibrage, charge surveillée sur surface non inflammable [9] |
 | Chute de tension au démarrage des trois servos | L’ESP32 redémarre seul | Condensateur près des servos ; démarrage des servos un par un |
 | Jeu et zone morte des SG90 | Précision au-delà de 3 mm dans les coins | Arriver toujours par la même direction ; réduire la zone ; version 2 |
 | Différences entre servos | Bras qui tire d’un côté | E1 pour chaque servo |
