@@ -80,7 +80,7 @@ dans [firmware/drawing_arm/config.h](firmware/drawing_arm/config.h).
 
 ## Simulation sans matériel
 
-[Simuler le carré de 40 mm](tools/) et comparer les erreurs de tracé avec et sans correction du jeu.
+[Voir le bras dessiner en 3D sous MATLAB](tools/README.md#simulation-3d-sous-matlab), ou [simuler le carré de 40 mm](tools/README.md#simuler-le-jeu-des-engrenages) et comparer les erreurs de tracé avec et sans correction du jeu.
 
 ## Documentation
 
@@ -88,9 +88,9 @@ dans [firmware/drawing_arm/config.h](firmware/drawing_arm/config.h).
   électronique, logiciel, essais, nomenclature, risques.
 - [Leçons](docs/lessons/) : les neuf notions du projet, pour l'enseignant.
 - [Journal d'essais](docs/test-logs/)
-- [Outils](tools/) : simulation 3D sous MATLAB, conversion d'une image en traits,
-  envoi d'un dessin au bras, comparateur de trajectoires, dépouillement des essais
-  E5 et E6.
+- [Outils](tools/) : simulation 3D sous MATLAB, simulation du jeu des engrenages,
+  conversion d'une image en traits, envoi d'un dessin au bras, comparateur de
+  trajectoires, dépouillement des essais E5 et E6.
 
 ## Vidéos
 

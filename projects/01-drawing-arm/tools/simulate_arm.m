@@ -296,7 +296,7 @@ function strokes = readDrawingFile(filePath, cfg)
         strokes = parseCommands(textLines, cfg);
         return
     end
-    % Format du simulateur de la PR n° 5 : un point « x y » par ligne,
+    % Format de simulate.cpp (voir square.txt) : un point « x y » par ligne,
     % une ligne vide entre deux traits.
     strokes = {};
     current = zeros(0, 2);

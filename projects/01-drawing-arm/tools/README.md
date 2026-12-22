@@ -22,11 +22,11 @@ simulate_arm('stickman', 'Video', 'bonhomme.mp4') % vidéo MPEG-4
 sim = simulate_arm('square', 'Animate', false);   % données seules, un échantillon toutes les 30 ms
 ```
 
-Un fichier texte peut contenir des commandes (`path`, `xy`, `square`, `home`, une par ligne) ou un point `x y` par ligne, avec une ligne vide entre deux traits, comme pour le simulateur de la PR n° 5. Un trait que le pilote refuserait (point hors de la zone, hors de portée ou hors des limites des servos) est refusé de la même façon, avec le point en cause.
+Un fichier texte peut contenir des commandes (`path`, `xy`, `square`, `home`, une par ligne) ou un point `x y` par ligne, avec une ligne vide entre deux traits, comme [square.txt](square.txt) pour le [simulateur du jeu](#simuler-le-jeu-des-engrenages). Un trait que le pilote refuserait (point hors de la zone, hors de portée ou hors des limites des servos) est refusé de la même façon, avec le point en cause.
 
 `help simulate_arm` liste les options. `'Simplify', 0.3` allège l’affichage si l’animation saccade. `'Lengths'` et `'Zone'` permettent d’essayer une autre géométrie, par exemple pour une feuille A4 : le bras est alors simplifié, car les pièces STL n’existent qu’en 80 et 60 mm.
 
-La simulation est cinématique : elle montre le mouvement commandé par le pilote, pas le jeu des engrenages, la zone morte des servos, la flexion des bras ni les vibrations. Seuls les essais E5 à E7 sur papier mesurent ces défauts.
+La simulation est cinématique : elle montre le mouvement commandé par le pilote, pas le jeu des engrenages, la zone morte des servos, la flexion des bras ni les vibrations. Le [simulateur du jeu](#simuler-le-jeu-des-engrenages) modélise le premier, de façon simplifiée. Seuls les essais E5 à E7 sur papier mesurent ces défauts.
 
 Le placement des pièces a été relevé dans [assembly.FCStd](../hardware/cad/assembly.FCStd) et contrôlé sommet par sommet à la pose de référence. Le script n’utilise aucune boîte à outils. Essayé sous MATLAB R2026b : `simulate_arm('selftest')` retrouve les 848 points du code C++ à 0,00003 mm près, et l’animation, la vidéo et les profils fonctionnent. Sous GNU Octave, gratuit, il devrait tourner sans la vidéo, ce qui n’a pas été essayé.
 
@@ -137,7 +137,11 @@ inchangée si elle est comprise entre c − J/2 et c + J/2. Sinon, elle rejoint
 la borne la plus proche. La cinématique directe reconstruit la position.
 Ce modèle simplifié suppose le même jeu sur les deux axes. Il ignore les
 délais, la flexion, le frottement, les variations de charge, la non-linéarité
-et les erreurs aléatoires. Il ne teste pas la répétabilité réelle.
+et les erreurs aléatoires. Il ne teste pas la répétabilité réelle. Il diffère
+aussi du pilote sur deux points : le pilote tient compte de l’impulsion
+mesurée à 90° (`SHOULDER_MID_US`, `ELBOW_MID_US`) quand elle est renseignée,
+et il change sa correction de 2 µs au plus à chaque période au lieu de
+l’inverser d’un coup.
 
 La zone morte électronique indiquée pour le SG90 vaut 1 µs chez
 [TowerPro](https://towerpro.com.tw/product/sg90-analog/) et 10 µs dans la
@@ -172,8 +176,11 @@ aucune probabilité de réussite sur un vrai bras.
    dix fois. Distinguer le décalage moyen entre les sens de la dispersion
    à sens constant. Garder une série de mesures pour vérifier la correction.
 2. Si le décalage est stable, essayer comme correction la moitié de l’écart
-   entre impulsions des deux sens, avec le signe observé. Limiter les commandes
-   à la plage étalonnée de chaque axe. Le firmware actuel ne corrige rien.
+   entre impulsions des deux sens, avec le signe observé. Le pilote l’applique
+   avec `SHOULDER_TRIM_US` et `ELBOW_TRIM_US` dans
+   [config.h](../firmware/drawing_arm/config.h), à zéro par défaut : de 0 à
+   30 µs, ajoutée quand l’impulsion croît et retranchée quand elle décroît.
+   Il refuse toute commande hors de la plage étalonnée de chaque axe.
 3. Comparer des carrés avec et sans correction, en alternant l’ordre, sur
    le même papier, avec le même stylo et la même vitesse. Mesurer les côtés
    et diagonales (E5) puis les retours au même point (E6). Retenir la correction
