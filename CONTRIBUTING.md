@@ -21,6 +21,7 @@ par des tirets.
 | --- | --- | --- |
 | Projet | numéro à deux chiffres + nom court | `projects/01-drawing-arm/` |
 | Dossier de croquis Arduino | même nom que le `.ino`, tirets bas (exigé par Arduino IDE) | `firmware/drawing_arm/drawing_arm.ino` |
+| Fonction MATLAB | même nom que la fonction, tirets bas (exigé par MATLAB) | `tools/simulate_arm.m` |
 | Pièce imprimée | `part-name`, suffixe `-xN` si imprimée N fois | `upper-arm.stl`, `spacer-x2.stl` |
 | Leçon | numéro + sujet | `docs/lessons/02-inverse-kinematics.md` |
 | Journal d'essai | `YYYY-MM-DD-topic` | `docs/test-logs/2027-01-10-first-square.md` |
@@ -43,6 +44,9 @@ est dans Git, la version dans les étiquettes.
 // SPDX-License-Identifier: GPL-3.0-or-later
 ```
 
+Dans un fichier MATLAB, cet en-tête suit le texte d'aide de la fonction, que `help`
+affiche.
+
 ## Structure d'un projet
 
 ```text
@@ -50,8 +54,8 @@ projects/NN-project-name/
 ├── README.md            fiche projet (gabarit : shared/templates/project-readme.md)
 ├── firmware/
 │   ├── platformio.ini   carte, plateforme et bibliothèques figées
-│   ├── project_name/    croquis : project_name.ino + .h/.cpp
-│   └── data/            page web envoyée dans la mémoire LittleFS de l'ESP32
+│   ├── project_name/    croquis : project_name.ino + .h/.cpp, petite page web comprise
+│   └── data/            page web plus lourde, pour la mémoire LittleFS (facultatif)
 ├── hardware/
 │   ├── cad/             sources FreeCAD (.FCStd) + exports .step
 │   ├── stl/             pièces prêtes à trancher
@@ -84,6 +88,10 @@ Un élément ne va dans `shared/` que lorsqu'un deuxième projet en a besoin.
 
 - Nom et mot de passe Wi-Fi dans `secrets.h`, jamais commité. Un modèle
   `secrets.example.h` l'accompagne.
+- Une page web légère est intégrée au croquis dans un en-tête (par exemple `page.h`) :
+  un seul téléversement suffit, sans greffon pour Arduino IDE. Si elle grossit
+  (plusieurs fichiers, bibliothèques JavaScript, images), elle passe dans `data/` et
+  s'envoie avec `pio run -t uploadfs`.
 - Toute bibliothèque ajoutée doit avoir une licence compatible avec la GPL-3.0
   (MIT, BSD, Apache-2.0, LGPL, GPL-3.0). Une bibliothèque « GPL-2.0 only » ne l'est pas.
 - Les versions des bibliothèques sont figées dans `platformio.ini` et recopiées

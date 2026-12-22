@@ -30,9 +30,11 @@ bool inverseKinematics(const ArmGeometry& arm, const PointMm& target, JointAngle
   const float x = target.xMm;
   const float y = target.yMm;
 
+  if (!(l1 > 0 && l2 > 0) || !std::isfinite(x) || !std::isfinite(y)) return false;
+
   // Loi des cosinus : D est le cosinus de l'angle du coude.
   const float d = (x * x + y * y - l1 * l1 - l2 * l2) / (2.0f * l1 * l2);
-  if (d < -1.0f || d > 1.0f) {
+  if (!std::isfinite(d) || d < -1.0f || d > 1.0f) {
     return false;  // point trop loin ou trop près : aucun triangle possible
   }
 
