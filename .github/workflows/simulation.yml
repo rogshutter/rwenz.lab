@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Rodrigue GASORE
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Compile le simulateur de chaque projet et lance ses tests.
+# Ne tourne que si la simulation ou le code qu'elle réutilise change.
+
+name: Simulation
+
+on:
+  push:
+    paths:
+      - "projects/**/tools/**"
+      - "projects/**/firmware/**/kinematics.*"
+      - "projects/**/firmware/**/config.h"
+      - ".github/workflows/simulation.yml"
+  pull_request:
+    paths:
+      - "projects/**/tools/**"
+      - "projects/**/firmware/**/kinematics.*"
+      - "projects/**/firmware/**/config.h"
+      - ".github/workflows/simulation.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # g++ et Python 3 sont déjà installés sur ubuntu-latest.
+      - name: Compiler et tester chaque simulateur
+        run: |
+          set -e
+          for src in projects/*/tools/simulate.cpp; do
+            [ -e "$src" ] || continue
+            tools=$(dirname "$src")
+            echo "::group::$tools"
+            mkdir -p "$tools/build"
+            g++ -std=c++17 -O2 -Wall -Wextra -pedantic -Werror \
+              "$tools/simulate.cpp" "$tools"/../firmware/*/kinematics.cpp \
+              -o "$tools/build/simulate"
+            python3 "$tools/test-simulation.py" -v
+            echo "::endgroup::"
+          done

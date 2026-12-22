@@ -78,6 +78,10 @@ ouvre `firmware/drawing_arm/drawing_arm.ino`.
 Toutes les valeurs à régler (broches, longueurs, étalonnage, seuils batterie) sont
 dans [firmware/drawing_arm/config.h](firmware/drawing_arm/config.h).
 
+## Simulation sans matériel
+
+[Simuler le carré de 40 mm](tools/) et comparer les erreurs de tracé avec et sans correction du jeu.
+
 ## Documentation
 
 - [Dossier technique](docs/technical-dossier.md) : cahier des charges, plans,
